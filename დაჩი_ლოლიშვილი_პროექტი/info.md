@@ -6,4 +6,4 @@
 - **GitHub რეპოზიტორიის ლინკი:** https://github.com/badikianarmen-ship-it/gamocda
 - **GitHub მომხმარებლის სახელი:** badikianarmen-ship-it
 - **ჩემი ინდივიდუალური Branch (შტო):** feature/loyalty-program
-- **ჩემი ბოლო Commit-ის ჰეში (Hash):** PENDING_HASH
+- **ჩემი ბოლო Commit-ის ჰეში (Hash):** e5cc283
