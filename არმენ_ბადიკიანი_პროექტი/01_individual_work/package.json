@@ -1,0 +1,13 @@
+{
+  "name": "armen-badikiani-room-pricing",
+  "version": "1.0.0",
+  "description": "სტუდენტი 1 (არმენ ბადიკიანი) — ოთახის ტარიფი სეზონურობით (TypeScript)",
+  "scripts": {
+    "build": "tsc",
+    "watch": "tsc -w",
+    "clean": "node -e \"require('fs').rmSync('dist',{recursive:true,force:true})\""
+  },
+  "devDependencies": {
+    "typescript": "5.9.3"
+  }
+}

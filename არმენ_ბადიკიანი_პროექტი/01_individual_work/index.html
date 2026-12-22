@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ოთახის ტარიფი სეზონურობით — არმენ ბადიკიანი</title>
+  <link rel="stylesheet" href="./style.css" />
+  <script defer src="./dist/roomPricing.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div>
+        <div class="brand-eyebrow">სცენარი 4 · სასტუმროს რეზერვაცია</div>
+        <h1>ოთახის ტარიფი სეზონურობით</h1>
+        <p>სეზონური ფასის გამოთვლა (switch-case), დამატებითი საწოლი (არითმეტიკა) და დღიური განრიგი (for ციკლი).</p>
+      </div>
+      <div class="badge-role">სტუდენტი 1 · არმენ ბადიკიანი</div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-label">არჩეული სეზონი</div>
+        <div class="kpi-value" id="rp-kpi-season">მაღალი სეზონი</div>
+        <div class="kpi-sub">განსაზღვრულია switch-case-ით</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">დამატებითი საწოლი / ღამე</div>
+        <div class="kpi-value" id="rp-kpi-extra">0 ₾</div>
+        <div class="kpi-sub">პირველი 2 სტუმარი შედის ფასში</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">სულ დღიური ტარიფი</div>
+        <div class="kpi-value" id="rp-kpi-daily">0 ₾</div>
+        <div class="kpi-sub">ოთახი + დამატებითი საწოლები</div>
+      </div>
+      <div class="kpi-card highlight">
+        <div class="kpi-label">ჯამური ღირებულება</div>
+        <div class="kpi-value" id="rp-kpi-total">0 ₾</div>
+        <div class="kpi-sub">სრული ყოფნის პერიოდისთვის</div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-header">
+        <h2>ჯავშნის პარამეტრები</h2>
+        <span class="author-tag">ავტორი: არმენ ბადიკიანი</span>
+      </div>
+      <div class="form-grid">
+        <div class="field">
+          <label for="rp-guest">სტუმრის სახელი და გვარი</label>
+          <input id="rp-guest" type="text" value="გიორგი ბერიძე" />
+        </div>
+        <div class="field">
+          <label for="rp-season">სეზონი</label>
+          <select id="rp-season">
+            <option value="high" selected>მაღალი სეზონი (220 ₾ × 1.25)</option>
+            <option value="shoulder">საშუალო სეზონი (175 ₾ × 1.10)</option>
+            <option value="low">დაბალი სეზონი (130 ₾ × 1.00)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="rp-checkin">შესვლის თარიღი</label>
+          <input id="rp-checkin" type="date" value="2026-07-10" />
+        </div>
+        <div class="field">
+          <label for="rp-nights">ღამეების რაოდენობა</label>
+          <input id="rp-nights" type="number" min="1" max="30" value="5" />
+        </div>
+        <div class="field">
+          <label for="rp-guests">სტუმრების რაოდენობა</label>
+          <input id="rp-guests" type="number" min="1" max="6" value="3" />
+        </div>
+        <div class="field">
+          <label for="rp-extrabed">დამატებითი საწოლი (₾/ღამე)</label>
+          <input id="rp-extrabed" type="number" min="0" max="500" value="45" />
+        </div>
+      </div>
+      <div class="actions-row">
+        <button id="rp-calc-btn" type="button" class="btn btn-primary">გამოთვლა და კონსოლში ბეჭდვა</button>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-header">
+        <h2>დღიური ტარიფის განრიგი (for ციკლი)</h2>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>დღე</th>
+              <th>თარიღი</th>
+              <th class="num">საბაზისო ოთახი</th>
+              <th class="num">დამატებითი საწოლი</th>
+              <th class="num">დღიური ჯამი</th>
+            </tr>
+          </thead>
+          <tbody id="rp-schedule-body"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-header">
+        <h2>ბრაუზერის კონსოლის შედეგი (F12 → Console)</h2>
+      </div>
+      <pre class="console-box" id="rp-console"></pre>
+    </section>
+  </main>
+
+  <footer class="footer">
+    შპს ბიზნესისა და ტექნოლოგიების აკადემია · შეფასების ინსტრუმენტი №1 · სტუდენტი 1: არმენ ბადიკიანი
+  </footer>
+</body>
+</html>
