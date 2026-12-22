@@ -1,0 +1,13 @@
+{
+  "name": "hotel-booking-dashboard-integrated",
+  "version": "1.0.0",
+  "description": "სცენარი 4: სასტუმროს რეზერვაციის გაერთიანებული მართვის პანელი — არმენ ბადიკიანი, დაჩი ლოლიშვილი, ადა ბუდაი",
+  "scripts": {
+    "build": "tsc",
+    "watch": "tsc -w",
+    "clean": "node -e \"require('fs').rmSync('dist',{recursive:true,force:true})\""
+  },
+  "devDependencies": {
+    "typescript": "5.9.3"
+  }
+}

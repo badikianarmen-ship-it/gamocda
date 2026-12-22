@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>სასტუმროს რეზერვაციის მართვის პანელი — გაერთიანებული პროექტი</title>
+  <link rel="stylesheet" href="./style.css" />
+  <script defer src="./dist/roomPricing.js"></script>
+  <script defer src="./dist/loyalty.js"></script>
+  <script defer src="./dist/roomService.js"></script>
+  <script defer src="./dist/main.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div>
+        <div class="brand-eyebrow">შპს ბიზნესისა და ტექნოლოგიების აკადემია · სცენარი 4</div>
+        <h1>სასტუმროს რეზერვაციის მართვის პანელი</h1>
+        <p>გაერთიანებული TypeScript აპლიკაცია — არმენ ბადიკიანი, დაჩი ლოლიშვილი და ადა ბუდაი.</p>
+      </div>
+      <div class="badge-role">გუნდური პროექტი · 3 მოდული</div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-label">ოთახის განთავსება</div>
+        <div class="kpi-value" id="kpi-stay">0 ₾</div>
+        <div class="kpi-sub">სტუდენტი 1 · არმენ ბადიკიანი</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">ლოიალობის სტატუსი</div>
+        <div class="kpi-value" id="kpi-loyalty">—</div>
+        <div class="kpi-sub">სტუდენტი 2 · დაჩი ლოლიშვილი</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">ოთახის სერვისები</div>
+        <div class="kpi-value" id="kpi-service">0 ₾</div>
+        <div class="kpi-sub">სტუდენტი 3 · ადა ბუდაი</div>
+      </div>
+      <div class="kpi-card highlight">
+        <div class="kpi-label">საბოლოო გადასახდელი თანხა</div>
+        <div class="kpi-value" id="kpi-grand-total">0 ₾</div>
+        <div class="kpi-sub">ფასდაკლებისა და სერვისების ჩათვლით</div>
+      </div>
+    </section>
+
+    <section class="card" style="padding: 16px 22px;">
+      <div class="form-grid" style="align-items: end;">
+        <div class="field">
+          <label for="shared-guest">სტუმრის სახელი და გვარი (საერთო ყველა მოდულისთვის)</label>
+          <input id="shared-guest" type="text" value="გიორგი ბერიძე" />
+        </div>
+        <div style="display:flex; justify-content:flex-end;">
+          <button id="refresh-console-btn" type="button" class="btn btn-primary">ყველა მოდულის განახლება და კონსოლში ბეჭდვა</button>
+        </div>
+      </div>
+    </section>
+
+    <nav class="nav-tabs" aria-label="მოდულების ნავიგაცია">
+      <button type="button" class="tab-btn active" data-tab-target="overview">შემაჯამებელი მიმოხილვა</button>
+      <button type="button" class="tab-btn" data-tab-target="room-pricing">1. ოთახის ტარიფი</button>
+      <button type="button" class="tab-btn" data-tab-target="loyalty">2. ლოიალობის პროგრამა</button>
+      <button type="button" class="tab-btn" data-tab-target="room-service">3. ოთახის სერვისი</button>
+    </nav>
+
+    <!-- მიმოხილვა -->
+    <section class="tab-panel active" data-tab-panel="overview">
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-header">
+            <h2>საბოლოო ანგარიშის შეჯამება</h2>
+          </div>
+          <div class="summary-lines" id="summary-lines"></div>
+        </div>
+        <div class="card">
+          <div class="card-header">
+            <h2>მოდულების სტატუსი</h2>
+          </div>
+          <div class="summary-lines">
+            <div class="summary-line">
+              <span><strong>1. არმენ ბადიკიანი</strong> — ოთახის ტარიფი</span>
+            </div>
+            <div style="font-size:0.86rem; color:var(--muted); margin-bottom:10px;" id="rp-summary-mini">—</div>
+            <div class="summary-line">
+              <span><strong>2. დაჩი ლოლიშვილი</strong> — ლოიალობა და ქულები</span>
+            </div>
+            <div style="font-size:0.86rem; color:var(--muted); margin-bottom:10px;" id="ly-summary-mini">—</div>
+            <div class="summary-line">
+              <span><strong>3. ადა ბუდაი</strong> — ოთახის სერვისი</span>
+            </div>
+            <div style="font-size:0.86rem; color:var(--muted);" id="rs-summary-mini">—</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- მოდული 1 -->
+    <section class="tab-panel" data-tab-panel="room-pricing">
+      <div class="card">
+        <div class="card-header">
+          <h2>ოთახის ტარიფი სეზონურობით</h2>
+          <span class="author-tag">სტუდენტი 1 · არმენ ბადიკიანი</span>
+        </div>
+        <div class="form-grid">
+          <div class="field">
+            <label for="rp-season">სეზონი (switch-case)</label>
+            <select id="rp-season">
+              <option value="high" selected>მაღალი სეზონი (220 ₾ × 1.25)</option>
+              <option value="shoulder">საშუალო სეზონი (175 ₾ × 1.10)</option>
+              <option value="low">დაბალი სეზონი (130 ₾ × 1.00)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="rp-checkin">შესვლის თარიღი</label>
+            <input id="rp-checkin" type="date" value="2026-07-10" />
+          </div>
+          <div class="field">
+            <label for="rp-nights">ღამეების რაოდენობა</label>
+            <input id="rp-nights" type="number" min="1" max="30" value="5" />
+          </div>
+          <div class="field">
+            <label for="rp-guests">სტუმრების რაოდენობა</label>
+            <input id="rp-guests" type="number" min="1" max="6" value="3" />
+          </div>
+          <div class="field">
+            <label for="rp-extrabed">დამატებითი საწოლი (₾/ღამე)</label>
+            <input id="rp-extrabed" type="number" min="0" max="500" value="45" />
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>დღე</th>
+                <th>თარიღი</th>
+                <th class="num">საბაზისო ოთახი</th>
+                <th class="num">დამატებითი საწოლი</th>
+                <th class="num">დღიური ჯამი</th>
+              </tr>
+            </thead>
+            <tbody id="rp-schedule-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- მოდული 2 -->
+    <section class="tab-panel" data-tab-panel="loyalty">
+      <div class="card">
+        <div class="card-header">
+          <h2>ლოიალობის პროგრამა და ქულები</h2>
+          <span class="author-tag">სტუდენტი 2 · დაჩი ლოლიშვილი</span>
+        </div>
+        <div class="form-grid">
+          <div class="field">
+            <label for="ly-nights">გატარებული ღამეების რაოდენობა (if/else)</label>
+            <input id="ly-nights" type="number" min="0" max="500" value="14" />
+          </div>
+          <div class="field">
+            <label for="ly-inv-desc">ახალი ინვოისის აღწერა</label>
+            <input id="ly-inv-desc" type="text" placeholder="მაგ: ზამთრის ჯავშანი" />
+          </div>
+          <div class="field">
+            <label for="ly-inv-amount">თანხა (₾)</label>
+            <input id="ly-inv-amount" type="number" min="1" placeholder="მაგ: 450" />
+          </div>
+          <div class="field">
+            <label for="ly-inv-date">თარიღი</label>
+            <input id="ly-inv-date" type="date" value="2026-12-22" />
+          </div>
+        </div>
+        <div class="actions-row">
+          <button id="ly-add-btn" type="button" class="btn btn-gold">ინვოისის დამატება</button>
+        </div>
+        <div class="notice ok" id="ly-hint">—</div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>ნომერი</th>
+                <th>თარიღი</th>
+                <th>აღწერა</th>
+                <th class="num">თანხა</th>
+                <th class="num">მოქმედება</th>
+              </tr>
+            </thead>
+            <tbody id="ly-invoices-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- მოდული 3 -->
+    <section class="tab-panel" data-tab-panel="room-service">
+      <div class="card">
+        <div class="card-header">
+          <h2>ოთახის სერვისი და დამატებითი ხარჯები</h2>
+          <span class="author-tag">სტუდენტი 3 · ადა ბუდაი</span>
+        </div>
+        <div class="form-grid">
+          <div class="field">
+            <label for="rs-deposit">დეპოზიტის მაქსიმალური ლიმიტი (₾)</label>
+            <input id="rs-deposit" type="number" min="0" max="5000" value="300" />
+          </div>
+          <div class="field">
+            <label for="rs-freelimit">უფასო სერვისების ლიმიტი (₾)</label>
+            <input id="rs-freelimit" type="number" min="0" max="1000" value="80" />
+          </div>
+        </div>
+        <div class="checkbox-row">
+          <label class="check-label"><input id="rs-vip" type="checkbox" checked /> VIP სტუმარი</label>
+          <label class="check-label"><input id="rs-promo" type="checkbox" /> აქტიური პრომო პაკეტი</label>
+          <label class="check-label"><input id="rs-blocked" type="checkbox" /> ანგარიში შეზღუდულია (!)</label>
+        </div>
+        <div class="notice ok" id="rs-notice">—</div>
+        <div class="service-catalog" id="rs-catalog"></div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>სერვისი</th>
+                <th>კატეგორია</th>
+                <th class="num">ფასი</th>
+                <th class="num">უფასო ლიმიტით</th>
+                <th class="num">გადასახდელი</th>
+                <th class="num">მიმდინარე ჯამი</th>
+                <th>სტატუსი</th>
+              </tr>
+            </thead>
+            <tbody id="rs-cart-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-header">
+        <h2>ბრაუზერის კონსოლის შედეგი (F12 → Console)</h2>
+      </div>
+      <pre class="console-box" id="integrated-console"></pre>
+    </section>
+  </main>
+
+  <footer class="footer">
+    შპს ბიზნესისა და ტექნოლოგიების აკადემია · შეფასების ინსტრუმენტი №1 · სცენარი 4 · არმენ ბადიკიანი, დაჩი ლოლიშვილი, ადა ბუდაი
+  </footer>
+</body>
+</html>
