@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ოთახის სერვისი და დამატებითი ხარჯები — ადა ბუდაი</title>
+  <link rel="stylesheet" href="./style.css" />
+  <script defer src="./dist/roomService.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div>
+        <div class="brand-eyebrow">სცენარი 4 · სასტუმროს რეზერვაცია</div>
+        <h1>ოთახის სერვისი და დამატებითი ხარჯები</h1>
+        <p>მინი-ბარისა და სპა სერვისები, უფასო ლიმიტი (&&, ||, !) და კალათის შევსება დეპოზიტამდე (while ციკლი).</p>
+      </div>
+      <div class="badge-role">სტუდენტი 3 · ადა ბუდაი</div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-label">უფასო ლიმიტის სტატუსი</div>
+        <div class="kpi-value" id="rs-kpi-limit">—</div>
+        <div class="kpi-sub">მოწმდება &&, ||, ! ოპერატორებით</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">დაზოგილი უფასო ლიმიტით</div>
+        <div class="kpi-value" id="rs-kpi-saved">0 ₾</div>
+        <div class="kpi-sub">მინი-ბარი და სპა ცენტრი</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">დარჩენილი დეპოზიტი</div>
+        <div class="kpi-value" id="rs-kpi-remain">0 ₾</div>
+        <div class="kpi-sub">თავისუფალი ბალანსი</div>
+      </div>
+      <div class="kpi-card highlight">
+        <div class="kpi-label">დავალიანება სერვისებზე</div>
+        <div class="kpi-value" id="rs-kpi-debt">0 ₾</div>
+        <div class="kpi-sub">დეპოზიტის მაქსიმუმის ფარგლებში</div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-header">
+        <h2>დეპოზიტისა და უფასო ლიმიტის პარამეტრები</h2>
+        <span class="author-tag">ავტორი: ადა ბუდაი</span>
+      </div>
+      <div class="form-grid">
+        <div class="field">
+          <label for="rs-guest">სტუმრის სახელი და გვარი</label>
+          <input id="rs-guest" type="text" value="გიორგი ბერიძე" />
+        </div>
+        <div class="field">
+          <label for="rs-deposit">დეპოზიტის მაქსიმალური ლიმიტი (₾)</label>
+          <input id="rs-deposit" type="number" min="0" max="5000" value="300" />
+        </div>
+        <div class="field">
+          <label for="rs-freelimit">უფასო სერვისების ლიმიტი (₾)</label>
+          <input id="rs-freelimit" type="number" min="0" max="1000" value="80" />
+        </div>
+      </div>
+      <div class="checkbox-row">
+        <label class="check-label"><input id="rs-vip" type="checkbox" checked /> VIP სტუმარი</label>
+        <label class="check-label"><input id="rs-promo" type="checkbox" /> აქტიური პრომო პაკეტი</label>
+        <label class="check-label"><input id="rs-blocked" type="checkbox" /> ანგარიში შეზღუდულია (!)</label>
+      </div>
+      <div class="notice ok" id="rs-notice">—</div>
+    </section>
+
+    <section class="card">
+      <div class="card-header">
+        <h2>მინი-ბარის და სპა სერვისების კატალოგი</h2>
+      </div>
+      <div class="service-catalog" id="rs-catalog"></div>
+    </section>
+
+    <section class="card">
+      <div class="card-header">
+        <h2>კალათის შევსების პროცესი (while ციკლი)</h2>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>სერვისი</th>
+              <th>კატეგორია</th>
+              <th class="num">ფასი</th>
+              <th class="num">უფასო ლიმიტით</th>
+              <th class="num">გადასახდელი</th>
+              <th class="num">მიმდინარე ჯამი</th>
+              <th>სტატუსი</th>
+            </tr>
+          </thead>
+          <tbody id="rs-cart-body"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-header">
+        <h2>ბრაუზერის კონსოლის შედეგი (F12 → Console)</h2>
+      </div>
+      <pre class="console-box" id="rs-console"></pre>
+    </section>
+  </main>
+
+  <footer class="footer">
+    შპს ბიზნესისა და ტექნოლოგიების აკადემია · შეფასების ინსტრუმენტი №1 · სტუდენტი 3: ადა ბუდაი
+  </footer>
+</body>
+</html>
