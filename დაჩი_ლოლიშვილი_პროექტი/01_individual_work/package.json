@@ -1,0 +1,13 @@
+{
+  "name": "dachi-lolishvili-loyalty",
+  "version": "1.0.0",
+  "description": "სტუდენტი 2 (დაჩი ლოლიშვილი) — ლოიალობის პროგრამა და ქულები (TypeScript)",
+  "scripts": {
+    "build": "tsc",
+    "watch": "tsc -w",
+    "clean": "node -e \"require('fs').rmSync('dist',{recursive:true,force:true})\""
+  },
+  "devDependencies": {
+    "typescript": "5.9.3"
+  }
+}

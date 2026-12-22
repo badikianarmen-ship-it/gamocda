@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ლოიალობის პროგრამა და ქულები — დაჩი ლოლიშვილი</title>
+  <link rel="stylesheet" href="./style.css" />
+  <script defer src="./dist/loyalty.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div>
+        <div class="brand-eyebrow">სცენარი 4 · სასტუმროს რეზერვაცია</div>
+        <h1>ლოიალობის პროგრამა და ქულები</h1>
+        <p>სტატუსის მინიჭება (if/else: ვერცხლი, ოქრო, პლატინა) და ინვოისების შეკრება (forEach ციკლი).</p>
+      </div>
+      <div class="badge-role">სტუდენტი 2 · დაჩი ლოლიშვილი</div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-label">მიმდინარე სტატუსი</div>
+        <div class="kpi-value" id="ly-kpi-tier">—</div>
+        <div class="kpi-sub">0–9 ვერცხლი · 10–24 ოქრო · 25+ პლატინა</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">ფასდაკლება</div>
+        <div class="kpi-value" id="ly-kpi-discount">0%</div>
+        <div class="kpi-sub">მოქმედებს განთავსებაზე</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">დაგროვებული ქულები</div>
+        <div class="kpi-value" id="ly-kpi-points">0 ქულა</div>
+        <div class="kpi-sub">გამოთვლილია გადახდილი ჯამით</div>
+      </div>
+      <div class="kpi-card highlight">
+        <div class="kpi-label">წარსული ინვოისების ჯამი</div>
+        <div class="kpi-value" id="ly-kpi-invoices">0 ₾</div>
+        <div class="kpi-sub">შეკრებილია forEach ციკლით</div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-header">
+        <h2>სტუმრის პროფილი და სტატუსის პირობები</h2>
+        <span class="author-tag">ავტორი: დაჩი ლოლიშვილი</span>
+      </div>
+      <div class="form-grid">
+        <div class="field">
+          <label for="ly-guest">სტუმრის სახელი და გვარი</label>
+          <input id="ly-guest" type="text" value="გიორგი ბერიძე" />
+        </div>
+        <div class="field">
+          <label for="ly-nights">გატარებული ღამეების რაოდენობა</label>
+          <input id="ly-nights" type="number" min="0" max="500" value="14" />
+        </div>
+      </div>
+      <div class="notice ok" id="ly-hint">—</div>
+    </section>
+
+    <section class="card">
+      <div class="card-header">
+        <h2>წარსულში გადახდილი ინვოისები (forEach ციკლი)</h2>
+      </div>
+      <div class="form-grid">
+        <div class="field">
+          <label for="ly-inv-desc">აღწერა</label>
+          <input id="ly-inv-desc" type="text" placeholder="მაგ: ზამთრის ჯავშანი (3 ღამე)" />
+        </div>
+        <div class="field">
+          <label for="ly-inv-amount">თანხა (₾)</label>
+          <input id="ly-inv-amount" type="number" min="1" placeholder="მაგ: 450" />
+        </div>
+        <div class="field">
+          <label for="ly-inv-date">თარიღი</label>
+          <input id="ly-inv-date" type="date" value="2026-12-22" />
+        </div>
+      </div>
+      <div class="actions-row">
+        <button id="ly-add-btn" type="button" class="btn btn-gold">ინვოისის დამატება</button>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>ნომერი</th>
+              <th>თარიღი</th>
+              <th>აღწერა</th>
+              <th class="num">თანხა</th>
+              <th class="num">მოქმედება</th>
+            </tr>
+          </thead>
+          <tbody id="ly-invoices-body"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-header">
+        <h2>ბრაუზერის კონსოლის შედეგი (F12 → Console)</h2>
+      </div>
+      <pre class="console-box" id="ly-console"></pre>
+    </section>
+  </main>
+
+  <footer class="footer">
+    შპს ბიზნესისა და ტექნოლოგიების აკადემია · შეფასების ინსტრუმენტი №1 · სტუდენტი 2: დაჩი ლოლიშვილი
+  </footer>
+</body>
+</html>
